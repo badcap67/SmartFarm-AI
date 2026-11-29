@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMARTFARM AI | Agricultural Intelligence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap');
+
+:root {
+  --bg:#06110D;
+  --panel:#0C1B14;
+  --panel2:#10251B;
+  --border:#20392B;
+  --green:#00B879;
+  --neon:#00F5A0;
+  --gold:#B99A57;
+  --white:#E8F0E9;
+  --muted:#91A698;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,sans-serif;
+  min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:260px;
+  background:#08150F;
+  border-right:1px solid var(--border);
+  padding:23px 15px;
+  position:fixed;
+  top:0;bottom:0;left:0;
+  overflow-y:auto;
+  z-index:10;
+}
+.brand{padding:0 12px 25px;border-bottom:1px solid var(--border)}
+.brand h1{
+  font-family:Rajdhani,sans-serif;
+  font-size:27px;
+  letter-spacing:2px;
+  color:var(--neon);
+}
+.brand p{font-size:9px;letter-spacing:2.5px;color:var(--muted);margin-top:4px}
+.nav-label{
+  color:#688475;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:2px;
+  padding:21px 12px 9px;
+}
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  background:transparent;
+  color:#A6B8AA;
+  border:0;
+  border-radius:7px;
+  padding:11px 12px;
+  margin:2px 0;
+  text-align:left;
+  font-size:12px;
+  transition:.2s;
+}
+.nav-item:hover,.nav-item.active{
+  background:#153426;
+  color:var(--neon);
+}
+.nav-icon{width:20px;text-align:center;font-size:16px}
+.sidebar-footer{
+  border-top:1px solid var(--border);
+  margin-top:20px;
+  padding:17px 10px;
+  font-size:10px;
+  color:var(--muted);
+  line-height:1.8;
+}
+.main{margin-left:260px;width:calc(100% - 260px)}
+.topbar{
+  height:72px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+  background:#08150F;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.top-left{display:flex;align-items:center;gap:12px}
+.status-dot{width:7px;height:7px;background:var(--neon);border-radius:50%;box-shadow:0 0 10px var(--neon)}
+.topbar small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.top-actions{display:flex;align-items:center;gap:12px}
+select{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--white);
+  padding:9px 12px;
+  border-radius:6px;
+  font-size:11px;
+}
+.profile{
+  width:34px;height:34px;border-radius:50%;
+  background:#17442F;color:var(--neon);
+  display:grid;place-items:center;font-weight:700;
+}
+.content{padding:28px 30px 50px;max-width:1600px;margin:auto}
+.page-heading{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:25px;gap:15px;flex-wrap:wrap;
+}
+.eyebrow{color:var(--green);font-size:10px;letter-spacing:2px;font-weight:700;margin-bottom:9px}
+h2{font-family:Rajdhani,sans-serif;font-size:30px;letter-spacing:.5px}
+.subtitle{color:var(--muted);font-size:12px;margin-top:6px}
+.btn{
+  border:1px solid var(--green);background:var(--green);
+  color:#04150D;padding:11px 16px;border-radius:5px;
+  font-size:11px;font-weight:700;
+}
+.btn:hover{background:var(--neon)}
+.btn-outline{background:transparent;color:var(--neon)}
+.grid{display:grid;gap:15px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:19px;
+  min-width:0;
+}
+.stat-label{font-size:10px;color:var(--muted);letter-spacing:1px}
+.stat-value{font-family:Rajdhani,sans-serif;font-size:31px;margin:12px 0 5px}
+.stat-foot{font-size:10px;color:var(--green)}
+.card-heading{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-bottom:18px;
+}
+.card-heading h3{font-size:13px;font-weight:600}
+.card-heading span{font-size:10px;color:var(--muted)}
+.middle{grid-template-columns:1.5fr 1fr;margin-bottom:17px}
+.chart{height:205px;display:flex;align-items:end;gap:13px;padding:10px 5px 0}
+.bar-group{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px}
+.bar{
+  width:100%;max-width:38px;border-radius:4px 4px 0 0;
+  background:linear-gradient(0deg,#08734D,var(--neon));
+  opacity:.85;min-height:8px;
+}
+.bar-group small{font-size:9px;color:var(--muted)}
+.progress-row{margin:15px 0}
+.progress-info{display:flex;justify-content:space-between;font-size:10px;margin-bottom:8px}
+.progress-info span:last-child{color:var(--neon)}
+.progress{height:6px;background:#20372A;border-radius:10px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);border-radius:10px}
+.bottom{grid-template-columns:1fr 1fr;margin-bottom:17px}
+.alert{
+  padding:12px;border-left:2px solid var(--gold);
+  background:#172016;border-radius:4px;margin-bottom:10px;
+}
+.alert strong{font-size:11px;display:block;margin-bottom:5px}
+.alert p{font-size:10px;color:var(--muted);line-height:1.6}
+.alert.green{border-color:var(--green)}
+.module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.module-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:8px;padding:19px;cursor:pointer;transition:.2s;
+}
+.module-card:hover{border-color:var(--green);transform:translateY(-2px)}
+.module-card .emoji{font-size:23px;margin-bottom:15px}
+.module-card h3{font-size:12px;margin-bottom:7px}
+.module-card p{font-size:10px;color:var(--muted);line-height:1.6}
+.module-tag{
+  display:inline-block;margin-top:13px;padding:5px 8px;
+  border:1px solid var(--border);border-radius:4px;
+  color:var(--green);font-size:9px;
+}
+.two-col{grid-template-columns:1fr 1fr}
+.field{margin:14px 0}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
+.field input,.field select,.field textarea{
+  width:100%;background:#08150F;border:1px solid var(--border);
+  color:var(--white);padding:12px;border-radius:5px;outline:none;
+}
+.field input:focus,.field textarea:focus{border-color:var(--green)}
+.field textarea{min-height:90px;resize:vertical}
+.upload{
+  border:1px dashed #38664B;border-radius:8px;padding:28px;
+  text-align:center;background:#0A1A12;cursor:pointer;
+}
+.upload:hover{border-color:var(--neon)}
+.upload input{display:none}
+.upload-preview{max-width:100%;max-height:230px;margin-top:15px;border-radius:6px}
+.twin{
+  min-height:300px;border:1px solid var(--border);border-radius:8px;
+  background:radial-gradient(ellipse at center,#17432C 0%,#0A1A12 65%,#07120D 100%);
+  display:grid;place-items:center;text-align:center;overflow:hidden;
+}
+.plant{font-size:100px;filter:drop-shadow(0 0 22px #00B879)}
+.twin p{font-size:11px;color:var(--muted);margin-top:10px}
+.table{width:100%;border-collapse:collapse;font-size:11px}
+.table th,.table td{padding:13px 10px;border-bottom:1px solid var(--border);text-align:left}
+.table th{color:var(--muted);font-size:9px;letter-spacing:1px}
+.badge{
+  padding:5px 8px;border-radius:4px;font-size:9px;
+  color:var(--green);background:#103426;
+}
+.muted{color:var(--muted)}
+.footer{text-align:center;color:#60776A;font-size:9px;margin-top:35px;letter-spacing:1px}
+.mobile-menu{display:none;background:none;color:var(--neon);border:0;font-size:22px}
+@media(max-width:1050px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .module-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  .sidebar{transform:translateX(-100%);transition:.25s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0;width:100%}
+  .mobile-menu{display:block}
+  .topbar{padding:0 15px}
+  .content{padding:22px 15px}
+  .middle,.bottom,.two-col{grid-template-columns:1fr}
+  .module-grid{grid-template-columns:1fr}
+  .stats{gap:9px}
+  .card{padding:14px}
+  h2{font-size:25px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <h1>SMARTFARM AI</h1>
+    <p>AGRICULTURAL INTELLIGENCE SYSTEM</p>
+  </div>
+  <div class="nav-label">COMMAND CENTRE</div>
+  <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span> Overview Dashboard</button>
+  <button class="nav-item" data-page="farm"><span class="nav-icon">▦</span> Farm Management</button>
+  <button class="nav-item" data-page="soil"><span class="nav-icon">◈</span> Soil Intelligence</button>
+  <button class="nav-item" data-page="crop"><span class="nav-icon">♧</span> Crop & Seed Intelligence</button>
+  <button class="nav-item" data-page="disease"><span class="nav-icon">✣</span> AI Disease Detection</button>
+  <button class="nav-item" data-page="twin"><span class="nav-icon">◉</span> Digital Twin 2.0</button>
+  <button class="nav-item" data-page="irrigation"><span class="nav-icon">♒</span> Irrigation Intelligence</button>
+  <button class="nav-item" data-page="weather"><span class="nav-icon">☼</span> Weather Intelligence</button>
+
+  <div class="nav-label">ADVANCED INTELLIGENCE</div>
+  <button class="nav-item" data-page="season"><span class="nav-icon">◷</span> Multi-Season Planning</button>
+  <button class="nav-item" data-page="simulation"><span class="nav-icon">⌁</span> What-If Simulator</button>
+  <button class="nav-item" data-page="flower"><span class="nav-icon">❀</span> Flower-to-Fruit Monitor</button>
+  <button class="nav-item" data-page="population"><span class="nav-icon">▤</span> Crop Population</button>
+  <button class="nav-item" data-page="resources"><span class="nav-icon">◫</span> Resource Optimisation</button>
+  <button class="nav-item" data-page="sensor"><span class="nav-icon">⌁</span> Sensor Reliability</button>
+  <button class="nav-item" data-page="history"><span class="nav-icon">◴</span> Decision History</button>
+  <button class="nav-item" data-page="biodiversity"><span class="nav-icon">♧</span> Biodiversity</button>
+  <button class="nav-item" data-page="harvest"><span class="nav-icon">⚑</span> Harvest & Market</button>
+  <button class="nav-item" data-page="scout"><span class="nav-icon">⌖</span> Autonomous Farm Scout</button>
+
+  <div class="nav-label">FARMER SERVICES</div>
+  <button class="nav-item" data-page="assistant"><span class="nav-icon">✧</span> AI Farming Assistant</button>
+  <button class="nav-item" data-page="finance"><span class="nav-icon">₹</span> Finance & Schemes</button>
+  <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> Settings & Languages</button>
+  <div class="sidebar-footer">
+    SMARTFARM AI / PROTOTYPE 1.0<br>
+    AGRICULTURAL RESEARCH SYSTEM<br>
+    <span style="color:var(--gold)">DEMO ENVIRONMENT</span>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div class="top-left">
+    <button class="mobile-menu" id="menuBtn">☰</button>
+    <span class="status-dot"></span>
+    <small>FARM INTELLIGENCE NETWORK / ONLINE DEMO</small>
+  </div>
+  <div class="top-actions">
+    <select id="language">
+      <option>English</option><option>தமிழ்</option><option>മലയാളം</option>
+      <option>ಕನ್ನಡ</option><option>తెలుగు</option><option>मराठी</option>
+      <option>ଓଡ଼ିଆ</option><option>ਪੰਜਾਬੀ</option><option>मारवाड़ी</option><option>हिन्दी</option>
+    </select>
+    <div class="profile">F</div>
+  </div>
+</header>
+
+<section class="content" id="content"></section>
+</main>
+</div>
+
+<script>
+const modules = [
+["farm","▦","Farm Management","Manage farmer profiles, farm plots and crop records."],
+["soil","◈","Soil Intelligence","Analyse soil properties, nutrients and soil health."],
+["crop","♧","Crop & Seed Intelligence","Explore crop suitability, seed selection and sowing plans."],
+["disease","✣","AI Disease Detection","Upload crop images for plant-health analysis."],
+["twin","◉","Digital Twin 2.0","Explore visual crop health and growth-stage representations."],
+["irrigation","♒","Irrigation Intelligence","Plan crop-specific irrigation and water requirements."],
+["weather","☼","Weather Intelligence","Explore environmental conditions and weather risks."],
+["season","◷","Multi-Season Planning","Plan crop rotation and future growing seasons."],
+["simulation","⌁","What-If Simulator","Compare hypothetical farming decisions."],
+["flower","❀","Flower-to-Fruit Monitor","Monitor flowering and fruit formation."],
+["population","▤","Crop Population","Analyse plant density and field gaps."],
+["resources","◫","Resource Optimisation","Track water, fertiliser, seed and energy usage."],
+["sensor","⌁","Sensor Reliability","Monitor connected sensor status and readings."],
+["history","◴","Decision History","Record decisions and track observed outcomes."],
+["biodiversity","♧","Biodiversity","Explore pollinator-friendly and sustainable practices."],
+["harvest","⚑","Harvest & Market","Plan harvest readiness and market research."],
+["scout","⌖","Autonomous Farm Scout","Organise field inspections and scouting reports."],
+["assistant","✧","AI Farming Assistant","Explore agricultural questions and recommendations."],
+["finance","₹","Finance & Schemes","Manage farming expenses and scheme information."],
+["settings","⚙","Settings & Languages","Manage your prototype preferences."]
+];
+
+const content = document.getElementById("content");
+
+function heading(kicker,title,subtitle,button=""){
+ return `<div class="page-heading"><div><div class="eyebrow">${kicker}</div><h2>${title}</h2><p class="subtitle">${subtitle}</p></div>${button}</div>`;
+}
+function card(title,body,extra=""){
+ return `<div class="card"><div class="card-heading"><h3>${title}</h3><span>${extra}</span></div>${body}</div>`;
+}
+function dashboard(){
+ return `
+ ${heading("SYSTEM OVERVIEW / 001","Agricultural Command Centre","Welcome to SmartFarm AI. Your farm intelligence overview.","<button class='btn' onclick=\"showPage('farm')\">+ ADD FARM</button>")}
+ <div class="grid stats">
+  <div class="card"><div class="stat-label">REGISTERED FARMS</div><div class="stat-value">03</div><div class="stat-foot">Illustrative demo data</div></div>
+  <div class="card"><div class="stat-label">TOTAL CULTIVATED AREA</div><div class="stat-value">12.8 <small style='font-size:13px'>ACRES</small></div><div class="stat-foot">Illustrative demo data</div></div>
+  <div class="card"><div class="stat-label">CROP HEALTH INDEX</div><div class="stat-value">86<span style='font-size:16px'>/100</span></div><div class="stat-foot">Illustrative demo score</div></div>
+  <div class="card"><div class="stat-label">ACTIVE ALERTS</div><div class="stat-value">04</div><div class="stat-foot" style="color:var(--gold)">Demo notifications</div></div>
+ </div>
+ <div class="grid middle">
+  ${card("RESOURCE UTILISATION","<div class='chart'>"+[45,68,55,83,65,95,72,88,59,76,92,65].map((h,i)=>`<div class='bar-group'><div class='bar' style='height:${h}%'></div><small>${["J","F","M","A","M","J","J","A","S","O","N","D"][i]}</small></div>`).join("")+"</div>","DEMO CHART")}
+  ${card("FARM HEALTH INDICATORS",`
+   <div class="progress-row"><div class="progress-info"><span>Soil condition</span><span>82%</span></div><div class="progress"><i style="width:82%"></i></div></div>
+   <div class="progress-row"><div class="progress-info"><span>Water availability</span><span>71%</span></div><div class="progress"><i style="width:71%"></i></div></div>
+   <div class="progress-row"><div class="progress-info"><span>Crop condition</span><span>86%</span></div><div class="progress"><i style="width:86%"></i></div></div>
+   <div class="progress-row"><div class="progress-info"><span>Resource efficiency</span><span>77%</span></div><div class="progress"><i style="width:77%"></i></div></div>
+  `,"ILLUSTRATIVE")}
+ </div>
+ <div class="grid bottom">
+  ${card("INTELLIGENCE ALERTS",`
+   <div class="alert"><strong>Soil moisture review</strong><p>Review moisture levels before the next irrigation cycle. Demo alert.</p></div>
+   <div class="alert green"><strong>Crop inspection reminder</strong><p>Schedule a field inspection and update crop observations.</p></div>
+   <div class="alert"><strong>Seasonal planning</strong><p>Review upcoming crop planning requirements.</p></div>
+  `,"DEMO ALERTS")}
+  ${card("QUICK ACCESS",`
+   <div class="grid two-col">
+    <button class="btn btn-outline" onclick="showPage('disease')">✣ Disease Analysis</button>
+    <button class="btn btn-outline" onclick="showPage('soil')">◈ Soil Analysis</button>
+    <button class="btn btn-outline" onclick="showPage('twin')">◉ Digital Twin</button>
+    <button class="btn btn-outline" onclick="showPage('simulation')">⌁ Simulator</button>
+   </div>
+  `,"MODULE ACCESS")}
+ </div>
+ <div class="eyebrow">INTELLIGENCE DIRECTORY</div>
+ <div class="grid module-grid">${modules.slice(0,9).map(m=>moduleCard(m)).join("")}</div>
+ `;
+}
+function moduleCard(m){
+ return `<div class="module-card" onclick="showPage('${m[0]}')"><div class="emoji">${m[1]}</div><h3>${m[2]}</h3><p>${m[3]}</p><span class="module-tag">OPEN MODULE ↗</span></div>`;
+}
+function diseasePage(){
+ return `${heading("PLANT HEALTH / AI MODULE","AI Crop Disease Analysis","Upload a plant image to explore the disease-analysis interface.")}
+ <div class="grid two-col">
+  ${card("IMAGE INPUT",`
+   <label class="upload" for="plantImage">
+    <div style="font-size:32px">＋</div><h3 style="margin:10px">UPLOAD PLANT IMAGE</h3>
+    <p class="muted" style="font-size:11px">Select a leaf, stem, flower or crop photograph</p>
+    <input id="plantImage" type="file" accept="image/*">
+    <img id="preview" class="upload-preview" style="display:none">
+   </label>
+   <p class="muted" style="font-size:10px;margin-top:12px">Prototype only: no trained disease-detection model is connected.</p>
+  `,"IMAGE INPUT")}
+  ${card("ANALYSIS WORKSPACE",`
+   <div style="padding:15px;background:#091710;border-radius:6px">
+    <div class="eyebrow">ANALYSIS STATUS</div>
+    <h3 id="analysisStatus" style="font-size:18px;margin:10px 0">Awaiting image</h3>
+    <p class="muted" style="font-size:11px;line-height:1.8">Upload an image to preview it. A real diagnosis requires a validated AI model and suitable dataset.</p>
+    <button class="btn" style="margin-top:18px" onclick="demoAnalysis()">RUN DEMO CHECK</button>
+   </div>
+   <div id="analysisResult" style="margin-top:15px"></div>
+  `,"MODEL CONNECTION: PENDING")}
+ </div>`;
+}
+function twinPage(){
+ return `${heading("VISUAL INTELLIGENCE / 002","Digital Twin 2.0","Visual crop-health representation and growth-stage workspace.")}
+ <div class="grid two-col">
+  ${card("CROP VISUALISATION",`
+   <div class="twin"><div><div class="plant">🌱</div><h3>PLANT GROWTH MODEL</h3><p>Illustrative visual representation — not a live digital twin.</p></div></div>
+  `,"SIMULATED")}
+  ${card("PLANT HEALTH PARAMETERS",`
+   <div class="progress-row"><div class="progress-info"><span>Leaf condition</span><span>Demo</span></div><div class="progress"><i style="width:80%"></i></div></div>
+   <div class="progress-row"><div class="progress-info"><span>Stem development</span><span>Demo</span></div><div class="progress"><i style="width:70%"></i></div></div>
+   <div class="progress-row"><div class="progress-info"><span>Flower development</span><span>Demo</span></div><div class="progress"><i style="width:55%"></i></div></div>
+   <div class="progress-row"><div class="progress-info"><span>Fruit development</span><span>Demo</span></div><div class="progress"><i style="width:30%"></i></div></div>
+   <p class="muted" style="font-size:10px;margin-top:18px">Values are illustrative only. Connect image analysis and time-series data for real monitoring.</p>
+  `,"VISUAL MODEL")}
+ </div>`;
+}
+function formPage(id){
+ const m=modules.find(x=>x[0]===id);
+ const configs={
+ farm:["Farm Name","Location","Farm Area (acres)","Primary Crop"],
+ soil:["Soil Type","Soil pH","Nitrogen Level","Phosphorus Level","Potassium Level"],
+ crop:["Crop Name","Seed Variety","Planting Date","Growing Season"],
+ irrigation:["Crop Name","Farm Area","Water Availability","Irrigation Method"],
+ weather:["Farm Location","Temperature","Humidity","Rainfall"],
+ simulation:["Crop","Irrigation Change (%)","Fertiliser Change (%)","Expected Rainfall"],
+ flower:["Crop","Growth Stage","Flower Count","Fruit Count"],
+ population:["Crop","Plot Area","Observed Plant Count","Expected Plant Count"],
+ resources:["Resource Type","Quantity","Unit Cost","Usage Date"],
+ sensor:["Sensor Name","Sensor Type","Location","Last Reading"],
+ history:["Decision","Crop","Action Taken","Observed Outcome"],
+ biodiversity:["Crop","Pollinator Observation","Companion Plant","Field Notes"],
+ harvest:["Crop","Planting Date","Expected Harvest Date","Market Location"],
+ scout:["Farm Plot","Inspection Date","Observation","Inspection Notes"],
+ finance:["Expense Type","Amount","Date","Description"],
+ assistant:["Your farming question"]
+ };
+ const fields=configs[id]||["Name","Location","Description"];
+ return `${heading("SMARTFARM MODULE",m[2],m[3])}
+ <div class="grid two-col">
+  ${card("DATA ENTRY",`
+   <form onsubmit="saveDemo(event,'${id}')">
+    ${fields.map((f,i)=>`<div class="field"><label>${f}</label>${f.toLowerCase().includes("notes")||f.toLowerCase().includes("question")||f.toLowerCase().includes("description")?`<textarea placeholder="Enter ${f.toLowerCase()}"></textarea>`:`<input required placeholder="Enter ${f.toLowerCase()}" ${f.toLowerCase().includes("date")?"type='date'":""}>`}</div>`).join("")}
+    <button class="btn" type="submit">SAVE DEMO RECORD</button>
+   </form>
+  `,"PROTOTYPE FORM")}
+  ${card("MODULE WORKSPACE",`
+   <div class="alert green"><strong>Module interface ready</strong><p>This frontend prototype provides the user interface. Connect a backend, database, verified data source or trained model to enable real processing.</p></div>
+   <h3 style="font-size:12px;margin:18px 0 10px">CURRENT CAPABILITIES</h3>
+   <p class="muted" style="font-size:11px;line-height:2">• Data-entry interface<br>• Responsive layout<br>• Demo interaction<br>• Ready for API integration<br>• Module-specific workspace</p>
+   <div id="savedMessage" class="muted" style="margin-top:15px;font-size:11px"></div>
+  `,"INTEGRATION PENDING")}
+ </div>`;
+}
+function settingsPage(){
+ return `${heading("SYSTEM CONFIGURATION","Settings & Languages","Configure your SmartFarm AI prototype.")}
+ <div class="grid two-col">
+ ${card("LANGUAGE PREFERENCES",`
+  <p class="muted" style="font-size:11px;margin-bottom:15px">Choose your preferred interface language.</p>
+  ${["English","Tamil","Malayalam","Kannada","Telugu","Marathi","Odia","Punjabi","Marwari","Hindi"].map(x=>`<div style="padding:10px;border-bottom:1px solid var(--border);font-size:12px">${x}</div>`).join("")}
+ `,"10 LANGUAGES")}
+ ${card("APPLICATION STATUS",`
+  <div class="progress-row"><div class="progress-info"><span>Frontend prototype</span><span>Ready</span></div><div class="progress"><i style="width:100%"></i></div></div>
+  <div class="progress-row"><div class="progress-info"><span>Backend connection</span><span>Pending</span></div><div class="progress"><i style="width:0%"></i></div></div>
+  <div class="progress-row"><div class="progress-info"><span>AI model connection</span><span>Pending</span></div><div class="progress"><i style="width:0%"></i></div></div>
+  <div class="progress-row"><div class="progress-info"><span>Cloud deployment</span><span>Pending</span></div><div class="progress"><i style="width:0%"></i></div></div>
+ `,"PROJECT STATUS")}
+ </div>`;
+}
+function showPage(id){
+ document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ document.getElementById("sidebar").classList.remove("open");
+ if(id==="dashboard")content.innerHTML=dashboard();
+ else if(id==="disease")content.innerHTML=diseasePage();
+ else if(id==="twin")content.innerHTML=twinPage();
+ else if(id==="settings")content.innerHTML=settingsPage();
+ else content.innerHTML=formPage(id);
+ content.innerHTML += `<div class="footer">SMARTFARM AI • AGRICULTURAL INTELLIGENCE PLATFORM • FRONTEND PROTOTYPE</div>`;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+
+content.addEventListener("change",e=>{
+ if(e.target.id==="plantImage"){
+  const file=e.target.files[0];
+  if(file){
+   const img=document.getElementById("preview");
+   img.src=URL.createObjectURL(file);
+   img.style.display="block";
+   document.getElementById("analysisStatus").textContent="Image loaded — awaiting model";
+  }
+ }
+});
+function demoAnalysis(){
+ const image=document.getElementById("plantImage");
+ if(!image||!image.files.length){
+  document.getElementById("analysisStatus").textContent="Please upload an image first.";
+  return;
+ }
+ document.getElementById("analysisStatus").textContent="Demo preview complete";
+ document.getElementById("analysisResult").innerHTML=
+ `<div class="alert"><strong>AI model not connected</strong><p>Your image was uploaded for local preview. No disease diagnosis or confidence score has been generated.</p></div>`;
+}
+function saveDemo(event,id){
+ event.preventDefault();
+ const box=document.getElementById("savedMessage");
+ if(box)box.textContent="Demo form submitted. Persistent storage is not connected yet.";
+ else alert("Demo form submitted. Backend storage is not connected.");
+}
+showPage("dashboard");
+</script>
+</body>
+</html>
